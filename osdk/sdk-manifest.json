@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-com-etzhayyim-okaimono-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiComEtzhayyimOkaimono",
+  "ontologySha256": "da4e7551ec0d363f547aba11b4c3dce6aa5aa37db66cb1cda02e9285d13fa764",
+  "ontologyMetadataSha256": "bb120efd8965ca44ec7e361f9a7d0613cc1fa3bd30f4e12a7ccb48dd2cc99cb9",
+  "sdkTreeSha256": "db195c0bc99c7b426a4a70884f01c4a91463d722f05b85f4b83c550f920994d9",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b1c78f9ded123e40e2fe63a9c04ff633222e32ebe2a65fc80dba42ff08603d58"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d8003e719b2052078d06112260165f6d2bf01ace7d95bcdf969e5c9c447a7722"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f66367f961540dd4f500ce347007c80a1655d176d87aa66a078699f7f1ac5fa5"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestExternalCatalogEntry.ts",
+      "sha256": "ab2465e815a466ff35d0f4314b04531d60a602baeb2957176d28989ecb73b0a1"
+    },
+    {
+      "path": "sdk/ontology/actions/openInternalStorefront.ts",
+      "sha256": "ddbac58e23cfb827576d63af2ab891cab34ef40501f64ba6af8032573566bb97"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialPost.ts",
+      "sha256": "3381a22cf1048dd9638d9109da6d02679658880463da5b81160f90d9b8ee0382"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCommonsItem.ts",
+      "sha256": "4f3444092340fcf1ad9cf078abbde21044188c1fa054bd87136cc9ecd274ee74"
+    },
+    {
+      "path": "sdk/ontology/actions/settleProvisioningOrder.ts",
+      "sha256": "a5561bf1973c5aabeaebfdb0352a94c0540e301c267967b486735d764663034a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "95319528438ebbf7519f044a45ed3b6ebea12cdca36b6fbf2c3a71139786916d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "60847215bd6c54c368609fbc41926612de222236751fadff9af1e9d8df6fd02e"
+    },
+    {
+      "path": "sdk/ontology/objects/CommonsItem.ts",
+      "sha256": "158241240f4b2262efca103a3c0694f009a18a06b505f21cd73f2070dad2d086"
+    },
+    {
+      "path": "sdk/ontology/objects/ExternalCatalogEntry.ts",
+      "sha256": "eadb6bf89aed6de3cdab84b6a1ced350bf1a9ed3b459bf384f33da39b6c34c7a"
+    },
+    {
+      "path": "sdk/ontology/objects/InternalStorefront.ts",
+      "sha256": "b99c072328081fd59d78a68e008596380a61dbb65f642f818c81f25d0d678cde"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvisioningOrder.ts",
+      "sha256": "dbc17fab4b7772578a097a675a6b9e417de3827e44848e746c4449fda922cf65"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "ed94910628fccc467c3b61dc329eef01974a324ebdcba88d9df7e03535ad065b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
