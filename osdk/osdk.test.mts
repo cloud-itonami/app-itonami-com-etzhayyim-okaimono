@@ -28,6 +28,14 @@ describe("cloud-itonami/app-itonami-com-etzhayyim-okaimono Palantir OSDK & Kotob
 
     const oacTxt = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
     assert.match(oacTxt, /\(:schema-version "kotoba\/oac\/v1"\)/);
+    assert.match(oacTxt, /\(:status :confirmed\)/);
+    assert.match(oacTxt, /\(:canonical-authority "cloud-itonami\/itonami:ontology\/omise-okaimono-ontology\.kotoba"\)/);
+    const classBlocks = oacTxt.split(/(?=\n  \(class )/g).filter((b) => b.trim().startsWith("(class "));
+    assert.equal(classBlocks.length, 5);
+    for (const block of classBlocks) {
+      assert.match(block, /\(:canonical-class :omise-okaimono\/[A-Za-z0-9]+\)/);
+      assert.doesNotMatch(block, /\(:invariant "Data != Authority; requires VALIDATE_ONLY before execution\."\)/);
+    }
 
     if (CROSS_ONTOLOGY_MODE) {
       assert.equal(summary.interfaceTypes.length, 0, "Zero duplicate local interfaces in cross-ontology mode");
