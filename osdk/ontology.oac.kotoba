@@ -5,7 +5,8 @@
 (ontology cloud.itonami.okaimonoprovisioningcommons.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
-  (:status :active-companion)
+  (:status :confirmed)
+  (:canonical-authority "cloud-itonami/itonami:ontology/omise-okaimono-ontology.kotoba")
   (:verification-state :hypothesis)
   (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-com-etzhayyim-okaimono")
@@ -18,7 +19,8 @@
     (:verification-state :hypothesis)
     (:primary-key :okaimono-provisioning-commons/entityId)
     (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/itemName :okaimono-provisioning-commons/conditionGrade :okaimono-provisioning-commons/availabilityStatus :okaimono-provisioning-commons/titheRate :okaimono-provisioning-commons/lastInspectedAt :okaimono-provisioning-commons/isRepairable])
-    (:invariant "Ring 0 items must never carry an affiliate or advertising flag; the best purchase is no purchase.")
+    (:canonical-class :omise-okaimono/OkaimonoRing0Shigen)
+    (:invariant "Ring 0 CommonsItem records must never carry an affiliate or advertising flag; the best purchase is no purchase (INV-EC-04/05).")
     (:meaning "governance"))
 
   (class :okaimono-provisioning-commons/ExternalCatalogEntry
@@ -27,8 +29,9 @@
     (:verification-state :hypothesis)
     (:primary-key :okaimono-provisioning-commons/entityId)
     (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/sourceUrl :okaimono-provisioning-commons/productName :okaimono-provisioning-commons/listedPrice :okaimono-provisioning-commons/currencyCode :okaimono-provisioning-commons/discoveredAt])
-    (:invariant "Every provisioning order must apply exactly 10% tithe and record warifu deduction before settlement.")
-    (:meaning "financial"))
+    (:canonical-class :omise-okaimono/OkaimonoKouho)
+    (:invariant "ExternalCatalogEntry records must have egressPermitted evaluated against Green-Cross ADR-2608130100 before VALIDATE_AND_EXECUTE (INV-EC-10).")
+    (:meaning "security"))
 
   (class :okaimono-provisioning-commons/InternalStorefront
     (:extends [:kotoba/Resource])
@@ -36,8 +39,9 @@
     (:verification-state :hypothesis)
     (:primary-key :okaimono-provisioning-commons/entityId)
     (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/storefrontName :okaimono-provisioning-commons/settlementCurrency :okaimono-provisioning-commons/warifuRate :okaimono-provisioning-commons/titheRate :okaimono-provisioning-commons/openedAt :okaimono-provisioning-commons/isActive])
-    (:invariant "External catalog entries must have egressPermitted evaluated against Green-Cross ADR-2608130100 before VALIDATE_AND_EXECUTE.")
-    (:meaning "security"))
+    (:canonical-class :omise-okaimono/OmiseShouten)
+    (:invariant "InternalStorefront must be kotoba-EAVT-native with 10% titheRate, zero ads, zero affiliate links, and zero dark patterns (INV-EC-05).")
+    (:meaning "storefront-governance"))
 
   (class :okaimono-provisioning-commons/ProvisioningOrder
     (:extends [:kotoba/Resource])
@@ -45,8 +49,9 @@
     (:verification-state :hypothesis)
     (:primary-key :okaimono-provisioning-commons/entityId)
     (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/orderStatus :okaimono-provisioning-commons/settlementAmount :okaimono-provisioning-commons/titheAmount :okaimono-provisioning-commons/warifuAmount :okaimono-provisioning-commons/settledAt])
-    (:invariant "Social post generation must use Murakumo-only inference; no external model inference is permitted.")
-    (:meaning "inference"))
+    (:canonical-class :omise-okaimono/OkaimonoChotatsuShiji)
+    (:invariant "Every ProvisioningOrder must apply exact 10% tithe and record warifu deduction before settlement, enforcing ADR-0014 HC-Gate requiresOwner=true for paid rings (INV-EC-01/08).")
+    (:meaning "financial"))
 
   (class :okaimono-provisioning-commons/SocialPost
     (:extends [:kotoba/Resource])
@@ -54,8 +59,9 @@
     (:verification-state :hypothesis)
     (:primary-key :okaimono-provisioning-commons/entityId)
     (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/postContent :okaimono-provisioning-commons/targetAudience :okaimono-provisioning-commons/publishedAt :okaimono-provisioning-commons/isPublished :okaimono-provisioning-commons/engagementScore])
-    (:invariant "All ontology artifacts must be kotoba-EAVT-native with no ads, no affiliate links, and no dark patterns.")
-    (:meaning "schema"))
+    (:canonical-class :omise-okaimono/ShobaiKansaShosho)
+    (:invariant "SocialPost generation must use Murakumo-only inference with zero ads/affiliate links; no external model inference is permitted (INV-EC-05/10).")
+    (:meaning "inference"))
 
   (relation :okaimono-provisioning-commons/commonsItemProvisionsOrder
     (:from :okaimono-provisioning-commons/CommonsItem)
@@ -116,6 +122,7 @@
     (:target :okaimono-provisioning-commons/ProvisioningOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
+    (:requires-owner true)
     (:meaning "Execute financial settlement of a provisioning order, applying tithe and warifu deductions."))
 
   (action :okaimono-provisioning-commons/publish-social-post
