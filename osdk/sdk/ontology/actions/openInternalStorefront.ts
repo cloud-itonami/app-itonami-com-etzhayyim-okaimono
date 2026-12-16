@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openInternalStorefront {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currencyCode: {
-      displayName: 'CurrencyCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,14 +53,26 @@ export namespace openInternalStorefront {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     openedAt: {
       displayName: 'OpenedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    producingActorId: {
-      displayName: 'ProducingActorId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settlementCurrency: {
+      displayName: 'SettlementCurrency';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,8 +83,8 @@ export namespace openInternalStorefront {
       nullable: false;
       type: 'string';
     };
-    tithePercent: {
-      displayName: 'TithePercent';
+    titheRate: {
+      displayName: 'TitheRate';
       multiplicity: false;
       nullable: true;
       type: 'double';
@@ -89,15 +101,21 @@ export namespace openInternalStorefront {
       nullable: false;
       type: 'string';
     };
+    warifuRate: {
+      displayName: 'WarifuRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.
+   * Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,23 +127,29 @@ export namespace openInternalStorefront {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly producingActorId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settlementCurrency: ActionParam.PrimitiveType<'string'>;
 
     readonly storefrontName: ActionParam.PrimitiveType<'string'>;
 
-    readonly tithePercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly titheRate?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly warifuRate: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.
+     * Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openInternalStorefront.Params,
@@ -140,30 +164,33 @@ export namespace openInternalStorefront {
 }
 
 /**
- * Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.
+ * Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currencyCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
- * @param {ActionParam.PrimitiveType<"string">} producingActorId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} settlementCurrency
  * @param {ActionParam.PrimitiveType<"string">} storefrontName
- * @param {ActionParam.PrimitiveType<"double">} [tithePercent]
+ * @param {ActionParam.PrimitiveType<"double">} [titheRate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} warifuRate
  */
 export interface openInternalStorefront extends ActionDefinition<openInternalStorefront.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openInternalStorefront';
-    description: 'Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.';
+    description: 'Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.';
     displayName: 'Open Internal Storefront';
     modifiedEntities: {
       InternalStorefront: {

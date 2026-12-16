@@ -11,22 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestExternalCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogedAt: {
-      displayName: 'CatalogedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    comparisonScore: {
-      displayName: 'ComparisonScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    currencyCode: {
+      displayName: 'CurrencyCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    discoveredAt: {
+      displayName: 'DiscoveredAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -47,32 +53,38 @@ export namespace ingestExternalCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    externalSourceUrl: {
-      displayName: 'ExternalSourceUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    handoffRing: {
-      displayName: 'HandoffRing';
+    listedPrice: {
+      displayName: 'ListedPrice';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    isDiscoverable: {
-      displayName: 'IsDiscoverable';
+    productName: {
+      displayName: 'ProductName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    productTitle: {
-      displayName: 'ProductTitle';
+    sourceUrl: {
+      displayName: 'SourceUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +104,16 @@ export namespace ingestExternalCatalogEntry {
   };
 
   /**
-   * Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.
+   * Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.
    */
   export interface Params {
-    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly comparisonScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currencyCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly discoveredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +121,17 @@ export namespace ingestExternalCatalogEntry {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly externalSourceUrl: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly handoffRing?: ActionParam.PrimitiveType<'string'> | null;
+    readonly listedPrice: ActionParam.PrimitiveType<'double'>;
 
-    readonly isDiscoverable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productTitle: ActionParam.PrimitiveType<'string'>;
+    readonly productName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace ingestExternalCatalogEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.
+     * Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestExternalCatalogEntry.Params,
@@ -140,30 +156,32 @@ export namespace ingestExternalCatalogEntry {
 }
 
 /**
- * Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.
+ * Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
- * @param {ActionParam.PrimitiveType<"double">} comparisonScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [currencyCode]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [discoveredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} externalSourceUrl
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [handoffRing]
- * @param {ActionParam.PrimitiveType<"boolean">} [isDiscoverable]
- * @param {ActionParam.PrimitiveType<"string">} productTitle
+ * @param {ActionParam.PrimitiveType<"double">} listedPrice
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} productName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestExternalCatalogEntry extends ActionDefinition<ingestExternalCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestExternalCatalogEntry';
-    description: 'Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.';
+    description: 'Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.';
     displayName: 'Ingest External Catalog Entry';
     modifiedEntities: {
       ExternalCatalogEntry: {

@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProvisioningOrder } from './ProvisioningOrder.js';
-import type { CommonsItem } from './CommonsItem.js';
+import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +18,41 @@ import type {
 
 export namespace InternalStorefront {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currencyCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'openedAt'
-    | 'producingActorId'
+    | 'repositoryAnchorId'
+    | 'settlementCurrency'
     | 'storefrontName'
-    | 'tithePercent'
+    | 'titheRate'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'warifuRate';
 
   export interface Links {
-    readonly fulfilledOrders: ProvisioningOrder.ObjectSet;
-    readonly hostedItems: CommonsItem.ObjectSet;
+    readonly provisioningOrders: ProvisioningOrder.ObjectSet;
+    readonly socialPost: $SingleLinkAccessor<SocialPost>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrencyCode'
+     *   display name: 'CreatedAt'
      */
-    readonly currencyCode: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +86,27 @@ export namespace InternalStorefront {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OpenedAt'
      */
     readonly openedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProducingActorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly producingActorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementCurrency'
+     */
+    readonly settlementCurrency: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +116,9 @@ export namespace InternalStorefront {
     /**
      *   property status: active
      *
-     *   display name: 'TithePercent'
+     *   display name: 'TitheRate'
      */
-    readonly tithePercent: $PropType['double'] | undefined;
+    readonly titheRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +131,12 @@ export namespace InternalStorefront {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WarifuRate'
+     */
+    readonly warifuRate: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,8 +167,8 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
     strictProps: InternalStorefront.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InternalStorefront';
-    description: "A shippable storefront within etzhayyim's internal economy where SBT-to-SBT transactions occur with USDC, warifu, and 10% tithe.";
-    displayName: 'Internal Storefront (Ring 1)';
+    description: "A shippable storefront within the internal economy (Ring 1) — SBT-to-SBT over etzhayyim's own producing actors, settled in USDC with warifu and 10% tithe.";
+    displayName: 'Internal Storefront';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +176,14 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fulfilledOrders: $ObjectMetadata.Link<ProvisioningOrder, true>;
-      hostedItems: $ObjectMetadata.Link<CommonsItem, true>;
+      provisioningOrders: $ObjectMetadata.Link<ProvisioningOrder, true>;
+      socialPost: $ObjectMetadata.Link<SocialPost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +192,15 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrencyCode'
+       *   display name: 'CreatedAt'
        */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +234,27 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OpenedAt'
        */
       openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProducingActorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      producingActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementCurrency'
+       */
+      settlementCurrency: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +264,9 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TithePercent'
+       *   display name: 'TitheRate'
        */
-      tithePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      titheRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +279,12 @@ export interface InternalStorefront extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WarifuRate'
+       */
+      warifuRate: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.InternalStorefront';
     status: 'ACTIVE';

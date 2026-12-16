@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProvisioningOrder } from './ProvisioningOrder.js';
-import type { InternalStorefront } from './InternalStorefront.js';
+import type { ExternalCatalogEntry } from './ExternalCatalogEntry.js';
+import type { SocialPost } from './SocialPost.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +21,44 @@ import type {
 
 export namespace CommonsItem {
   export type PropertyKeys =
-    | 'acquisitionMode'
+    | 'availabilityStatus'
+    | 'canonicalTargetId'
     | 'conditionGrade'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'itemTitle'
+    | 'isRepairable'
+    | 'itemName'
     | 'lastInspectedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'titheRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orders: ProvisioningOrder.ObjectSet;
-    readonly storefront: $SingleLinkAccessor<InternalStorefront>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly externalCatalogEntry: $SingleLinkAccessor<ExternalCatalogEntry>;
+    readonly provisioningOrders: ProvisioningOrder.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly socialPost: $SingleLinkAccessor<SocialPost>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcquisitionMode'
+     *   display name: 'AvailabilityStatus'
      */
-    readonly acquisitionMode: $PropType['string'] | undefined;
+    readonly availabilityStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +98,33 @@ export namespace CommonsItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'IsRepairable'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly isRepairable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemTitle'
+     *   display name: 'ItemName'
      */
-    readonly itemTitle: $PropType['string'] | undefined;
+    readonly itemName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'LastInspectedAt'
      */
     readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +173,8 @@ export interface CommonsItem extends $ObjectTypeDefinition {
     strictProps: CommonsItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommonsItem';
-    description: 'A borrowable, repairable, secondhand, or surplus item in the commons-first ring where the best purchase is no purchase.';
-    displayName: 'Commons Item (Ring 0)';
+    description: 'A borrowable, repairable, secondhand, or surplus item in the commons-first ring (Ring 0) — the best purchase is no purchase.';
+    displayName: 'Commons Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +182,17 @@ export interface CommonsItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orders: $ObjectMetadata.Link<ProvisioningOrder, true>;
-      storefront: $ObjectMetadata.Link<InternalStorefront, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      externalCatalogEntry: $ObjectMetadata.Link<ExternalCatalogEntry, false>;
+      provisioningOrders: $ObjectMetadata.Link<ProvisioningOrder, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      socialPost: $ObjectMetadata.Link<SocialPost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +201,15 @@ export interface CommonsItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcquisitionMode'
+       *   display name: 'AvailabilityStatus'
        */
-      acquisitionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      availabilityStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +249,33 @@ export interface CommonsItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'IsRepairable'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRepairable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemTitle'
+       *   display name: 'ItemName'
        */
-      itemTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      itemName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'LastInspectedAt'
        */
       lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
