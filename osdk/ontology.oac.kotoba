@@ -2,107 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.okaimonoprocurement.ontology
+(ontology cloud.itonami.okaimonoprovisioningcommons.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-com-etzhayyim-okaimono")
-  (:iri-base "https://itonami.cloud/ns/okaimono-procurement#")
+  (:iri-base "https://itonami.cloud/ns/okaimono-provisioning-commons#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :okaimono-procurement/CommonsItem
+  (class :okaimono-provisioning-commons/CommonsItem
     (:extends [:kotoba/Resource])
-    (:implements [:okaimono-procurement/DomainGovernedArtifact])
-    (:primary-key :okaimono-procurement/entityId)
-    (:required [:okaimono-procurement/entityId :okaimono-procurement/itemTitle :okaimono-procurement/conditionGrade :okaimono-procurement/acquisitionMode :okaimono-procurement/titheRate :okaimono-procurement/isAvailable :okaimono-procurement/lastInspectedAt])
-    (:invariant "Ring 0 items must never carry affiliate links, ads, or dark-patterns; the best purchase is no purchase.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :okaimono-provisioning-commons/entityId)
+    (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/itemName :okaimono-provisioning-commons/conditionGrade :okaimono-provisioning-commons/availabilityStatus :okaimono-provisioning-commons/titheRate :okaimono-provisioning-commons/lastInspectedAt :okaimono-provisioning-commons/isRepairable])
+    (:invariant "Ring 0 items must never carry an affiliate or advertising flag; the best purchase is no purchase.")
     (:meaning "governance"))
 
-  (class :okaimono-procurement/InternalStorefront
+  (class :okaimono-provisioning-commons/ExternalCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:okaimono-procurement/DomainGovernedArtifact])
-    (:primary-key :okaimono-procurement/entityId)
-    (:required [:okaimono-procurement/entityId :okaimono-procurement/storefrontName :okaimono-procurement/producingActorId :okaimono-procurement/currencyCode :okaimono-procurement/tithePercent :okaimono-procurement/isActive :okaimono-procurement/openedAt])
-    (:invariant "All Ring 1 transactions must apply exactly 10% tithe and support USDC plus warifu settlement paths.")
-    (:meaning "transactional"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :okaimono-provisioning-commons/entityId)
+    (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/sourceUrl :okaimono-provisioning-commons/productName :okaimono-provisioning-commons/listedPrice :okaimono-provisioning-commons/currencyCode :okaimono-provisioning-commons/discoveredAt])
+    (:invariant "Every provisioning order must apply exactly 10% tithe and record warifu deduction before settlement.")
+    (:meaning "financial"))
 
-  (class :okaimono-procurement/ExternalCatalogEntry
+  (class :okaimono-provisioning-commons/InternalStorefront
     (:extends [:kotoba/Resource])
-    (:implements [:okaimono-procurement/DomainGovernedArtifact])
-    (:primary-key :okaimono-procurement/entityId)
-    (:required [:okaimono-procurement/entityId :okaimono-procurement/productTitle :okaimono-procurement/externalSourceUrl :okaimono-procurement/comparisonScore :okaimono-procurement/handoffRing :okaimono-procurement/isDiscoverable :okaimono-procurement/catalogedAt])
-    (:invariant "Ring 2 agent-purchase handoff must be gated at R3; only discovery and comparison are permitted at R2.")
-    (:meaning "access-control"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :okaimono-provisioning-commons/entityId)
+    (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/storefrontName :okaimono-provisioning-commons/settlementCurrency :okaimono-provisioning-commons/warifuRate :okaimono-provisioning-commons/titheRate :okaimono-provisioning-commons/openedAt :okaimono-provisioning-commons/isActive])
+    (:invariant "External catalog entries must have egressPermitted evaluated against Green-Cross ADR-2608130100 before VALIDATE_AND_EXECUTE.")
+    (:meaning "security"))
 
-  (class :okaimono-procurement/ProvisioningOrder
+  (class :okaimono-provisioning-commons/ProvisioningOrder
     (:extends [:kotoba/Resource])
-    (:implements [:okaimono-procurement/DomainGovernedArtifact])
-    (:primary-key :okaimono-procurement/entityId)
-    (:required [:okaimono-procurement/entityId :okaimono-procurement/orderStatus :okaimono-procurement/settlementAmount :okaimono-procurement/titheAmount :okaimono-procurement/warifuApplied :okaimono-procurement/placedAt :okaimono-procurement/settledAt])
-    (:invariant "All product comparison and discovery inference must use Murakumo-only models; no external inference APIs are permitted.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :okaimono-provisioning-commons/entityId)
+    (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/orderStatus :okaimono-provisioning-commons/settlementAmount :okaimono-provisioning-commons/titheAmount :okaimono-provisioning-commons/warifuAmount :okaimono-provisioning-commons/settledAt])
+    (:invariant "Social post generation must use Murakumo-only inference; no external model inference is permitted.")
     (:meaning "inference"))
 
-  (class :okaimono-procurement/SocialPost
+  (class :okaimono-provisioning-commons/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:okaimono-procurement/DomainGovernedArtifact])
-    (:primary-key :okaimono-procurement/entityId)
-    (:required [:okaimono-procurement/entityId :okaimono-procurement/postContent :okaimono-procurement/linkedCatalogEntryId :okaimono-procurement/engagementCount :okaimono-procurement/isPublished :okaimono-procurement/publishedAt])
-    (:invariant "All ontology records must conform to kotoba EAVT-native schema conventions with no denormalized property duplication.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :okaimono-provisioning-commons/entityId)
+    (:required [:okaimono-provisioning-commons/entityId :okaimono-provisioning-commons/postContent :okaimono-provisioning-commons/targetAudience :okaimono-provisioning-commons/publishedAt :okaimono-provisioning-commons/isPublished :okaimono-provisioning-commons/engagementScore])
+    (:invariant "All ontology artifacts must be kotoba-EAVT-native with no ads, no affiliate links, and no dark patterns.")
     (:meaning "schema"))
 
-  (relation :okaimono-procurement/commonsItemHasOrder
-    (:from :okaimono-procurement/CommonsItem)
-    (:to :okaimono-procurement/ProvisioningOrder)
-    (:foreign-key :okaimono-procurement/entityId))
+  (relation :okaimono-provisioning-commons/commonsItemProvisionsOrder
+    (:from :okaimono-provisioning-commons/CommonsItem)
+    (:to :okaimono-provisioning-commons/ProvisioningOrder)
+    (:foreign-key :okaimono-provisioning-commons/entityId))
 
-  (relation :okaimono-procurement/storefrontFulfillsOrder
-    (:from :okaimono-procurement/InternalStorefront)
-    (:to :okaimono-procurement/ProvisioningOrder)
-    (:foreign-key :okaimono-procurement/entityId))
+  (relation :okaimono-provisioning-commons/storefrontHostsProvisioningOrder
+    (:from :okaimono-provisioning-commons/InternalStorefront)
+    (:to :okaimono-provisioning-commons/ProvisioningOrder)
+    (:foreign-key :okaimono-provisioning-commons/entityId))
 
-  (relation :okaimono-procurement/catalogEntryLinkedToOrder
-    (:from :okaimono-procurement/ExternalCatalogEntry)
-    (:to :okaimono-procurement/ProvisioningOrder)
-    (:foreign-key :okaimono-procurement/entityId))
+  (relation :okaimono-provisioning-commons/externalEntryMapsToCommonsItem
+    (:from :okaimono-provisioning-commons/ExternalCatalogEntry)
+    (:to :okaimono-provisioning-commons/CommonsItem)
+    (:foreign-key :okaimono-provisioning-commons/entityId))
 
-  (relation :okaimono-procurement/socialPostReferencesCatalogEntry
-    (:from :okaimono-procurement/SocialPost)
-    (:to :okaimono-procurement/ExternalCatalogEntry)
-    (:foreign-key :okaimono-procurement/entityId))
+  (relation :okaimono-provisioning-commons/socialPostPromotesCommonsItem
+    (:from :okaimono-provisioning-commons/SocialPost)
+    (:to :okaimono-provisioning-commons/CommonsItem)
+    (:foreign-key :okaimono-provisioning-commons/entityId))
 
-  (relation :okaimono-procurement/storefrontHostsCommonsItem
-    (:from :okaimono-procurement/InternalStorefront)
-    (:to :okaimono-procurement/CommonsItem)
-    (:foreign-key :okaimono-procurement/entityId))
+  (relation :okaimono-provisioning-commons/socialPostPromotesStorefront
+    (:from :okaimono-provisioning-commons/SocialPost)
+    (:to :okaimono-provisioning-commons/InternalStorefront)
+    (:foreign-key :okaimono-provisioning-commons/entityId))
 
-  (action :okaimono-procurement/register-commons-item
-    (:target :okaimono-procurement/CommonsItem)
+  (cross-relation :okaimono-provisioning-commons/okaimonoProvisioningCommonsToRepositoryAnchor
+    (:from :okaimono-provisioning-commons/CommonsItem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :okaimono-provisioning-commons/repositoryAnchorId))
+
+  (cross-relation :okaimono-provisioning-commons/okaimonoProvisioningCommonsToCanonicalParent
+    (:from :okaimono-provisioning-commons/CommonsItem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :okaimono-provisioning-commons/canonicalTargetId))
+
+  (action :okaimono-provisioning-commons/register-commons-item
+    (:target :okaimono-provisioning-commons/CommonsItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status."))
+    (:meaning "Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0)."))
 
-  (action :okaimono-procurement/open-internal-storefront
-    (:target :okaimono-procurement/InternalStorefront)
+  (action :okaimono-provisioning-commons/ingest-external-catalog-entry
+    (:target :okaimono-provisioning-commons/ExternalCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment."))
+    (:meaning "Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks."))
 
-  (action :okaimono-procurement/ingest-external-catalog-entry
-    (:target :okaimono-procurement/ExternalCatalogEntry)
+  (action :okaimono-provisioning-commons/open-internal-storefront
+    (:target :okaimono-provisioning-commons/InternalStorefront)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration."))
+    (:meaning "Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration."))
 
-  (action :okaimono-procurement/settle-provisioning-order
-    (:target :okaimono-procurement/ProvisioningOrder)
+  (action :okaimono-provisioning-commons/settle-provisioning-order
+    (:target :okaimono-provisioning-commons/ProvisioningOrder)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Completes the settlement lifecycle for a provisioning order, applying USDC, warifu, and 10% tithe calculations."))
+    (:meaning "Execute financial settlement of a provisioning order, applying tithe and warifu deductions."))
 
-  (action :okaimono-procurement/publish-social-post
-    (:target :okaimono-procurement/SocialPost)
+  (action :okaimono-provisioning-commons/publish-social-post
+    (:target :okaimono-provisioning-commons/SocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a social discovery post to the community feed, linking it to a catalog entry for product sharing."))
+    (:meaning "Publish a Murakumo-inferred social post to the distribution channel for commons or storefront promotion."))
 
 )

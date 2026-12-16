@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CommonsItem,
   ExternalCatalogEntry,
+  RepositoryAnchor,
   InternalStorefront,
+  SekaiShushuDomain,
   ProvisioningOrder,
   SocialPost,
 } from './ontology/objects.js';

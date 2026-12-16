@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCommonsItem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acquisitionMode: {
-      displayName: 'AcquisitionMode';
+    availabilityStatus: {
+      displayName: 'AvailabilityStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     conditionGrade: {
@@ -53,14 +59,14 @@ export namespace registerCommonsItem {
       nullable: false;
       type: 'string';
     };
-    isAvailable: {
-      displayName: 'IsAvailable';
+    isRepairable: {
+      displayName: 'IsRepairable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    itemTitle: {
-      displayName: 'ItemTitle';
+    itemName: {
+      displayName: 'ItemName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -70,6 +76,18 @@ export namespace registerCommonsItem {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     titheRate: {
       displayName: 'TitheRate';
@@ -92,10 +110,12 @@ export namespace registerCommonsItem {
   };
 
   /**
-   * Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.
+   * Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).
    */
   export interface Params {
-    readonly acquisitionMode: ActionParam.PrimitiveType<'string'>;
+    readonly availabilityStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly conditionGrade: ActionParam.PrimitiveType<'string'>;
 
@@ -109,11 +129,15 @@ export namespace registerCommonsItem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAvailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRepairable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly itemTitle: ActionParam.PrimitiveType<'string'>;
+    readonly itemName: ActionParam.PrimitiveType<'string'>;
 
     readonly lastInspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly titheRate?: ActionParam.PrimitiveType<'double'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerCommonsItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.
+     * Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCommonsItem.Params,
@@ -140,22 +164,25 @@ export namespace registerCommonsItem {
 }
 
 /**
- * Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.
+ * Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} acquisitionMode
+ * @param {ActionParam.PrimitiveType<"string">} availabilityStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} conditionGrade
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAvailable]
- * @param {ActionParam.PrimitiveType<"string">} itemTitle
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRepairable]
+ * @param {ActionParam.PrimitiveType<"string">} itemName
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [titheRate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerCommonsItem {
 export interface registerCommonsItem extends ActionDefinition<registerCommonsItem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCommonsItem';
-    description: 'Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.';
+    description: 'Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).';
     displayName: 'Register Commons Item';
     modifiedEntities: {
       CommonsItem: {

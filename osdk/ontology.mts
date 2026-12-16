@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,100 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-com-etzhayyim-okaimono under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objCommonsItem = defineObject({
   apiName: "CommonsItem",
-  displayName: "Commons Item (Ring 0)",
-  pluralDisplayName: "Commons Item (Ring 0)s",
-  description: "A borrowable, repairable, secondhand, or surplus item in the commons-first ring where the best purchase is no purchase.",
+  displayName: "Commons Item",
+  pluralDisplayName: "Commons Items",
+  description: "A borrowable, repairable, secondhand, or surplus item in the commons-first ring (Ring 0) — the best purchase is no purchase.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    itemTitle: str(),
+    itemName: str(),
     conditionGrade: str(),
-    acquisitionMode: str(),
+    availabilityStatus: str(),
     titheRate: dbl(),
-    isAvailable: bool(),
     lastInspectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objInternalStorefront = defineObject({
-  apiName: "InternalStorefront",
-  displayName: "Internal Storefront (Ring 1)",
-  pluralDisplayName: "Internal Storefront (Ring 1)s",
-  description: "A shippable storefront within etzhayyim's internal economy where SBT-to-SBT transactions occur with USDC, warifu, and 10% tithe.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    storefrontName: str(),
-    producingActorId: str(),
-    currencyCode: str(),
-    tithePercent: dbl(),
-    isActive: bool(),
-    openedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRepairable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,24 +154,54 @@ export const objInternalStorefront = defineObject({
 
 export const objExternalCatalogEntry = defineObject({
   apiName: "ExternalCatalogEntry",
-  displayName: "External Catalog Entry (Ring 2)",
-  pluralDisplayName: "External Catalog Entry (Ring 2)s",
-  description: "A discovery and comparison record for products from the external world, with self-checkout handoff at Ring 0 and agent-purchase gated at R3.",
+  displayName: "External Catalog Entry",
+  pluralDisplayName: "External Catalog Entrys",
+  description: "A discovered product listing from the external world catalog (Ring 2) — discovery and compare only, with self-checkout handoff at Ring 0.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    productTitle: str(),
-    externalSourceUrl: str(),
-    comparisonScore: dbl(),
-    handoffRing: str(),
-    isDiscoverable: bool(),
-    catalogedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceUrl: str(),
+    productName: str(),
+    listedPrice: dbl(),
+    currencyCode: str(),
+    discoveredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objInternalStorefront = defineObject({
+  apiName: "InternalStorefront",
+  displayName: "Internal Storefront",
+  pluralDisplayName: "Internal Storefronts",
+  description: "A shippable storefront within the internal economy (Ring 1) — SBT-to-SBT over etzhayyim's own producing actors, settled in USDC with warifu and 10% tithe.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    storefrontName: str(),
+    settlementCurrency: str(),
+    warifuRate: dbl(),
+    titheRate: dbl(),
+    openedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,7 +211,7 @@ export const objProvisioningOrder = defineObject({
   apiName: "ProvisioningOrder",
   displayName: "Provisioning Order",
   pluralDisplayName: "Provisioning Orders",
-  description: "A provisioning-commons order that orchestrates the lifecycle from discovery through settlement across the three rings.",
+  description: "A provisioning transaction that moves goods or services between actors, settled through the internal economy with tithe and warifu applied.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -168,13 +220,15 @@ export const objProvisioningOrder = defineObject({
     orderStatus: str(),
     settlementAmount: dbl(),
     titheAmount: dbl(),
-    warifuApplied: bool(),
-    placedAt: ts(),
+    warifuAmount: dbl(),
     settledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,34 +238,37 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "A social discovery post generated by the agent methods for product sharing and community-driven catalog enrichment.",
+  description: "A Murakumo-only inference-generated social distribution artifact for promoting commons items, storefronts, or catalog discoveries.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     postContent: str(),
-    linkedCatalogEntryId: str(),
-    engagementCount: int(),
-    isPublished: bool(),
+    targetAudience: str(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPublished: bool(),
+    engagementScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCommonsItemHasOrder = defineLink({
-  apiName: "commonsItemHasOrder",
+export const linkCommonsItemProvisionsOrder = defineLink({
+  apiName: "commonsItemProvisionsOrder",
   one: {
     object: objCommonsItem,
     metadata: {
-      apiName: "orders",
-      displayName: "orders",
-      pluralDisplayName: "orders",
+      apiName: "provisioningOrders",
+      displayName: "provisioningOrders",
+      pluralDisplayName: "provisioningOrders",
       visibility: "NORMAL",
     },
   },
@@ -227,14 +284,14 @@ export const linkCommonsItemHasOrder = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStorefrontFulfillsOrder = defineLink({
-  apiName: "storefrontFulfillsOrder",
+export const linkStorefrontHostsProvisioningOrder = defineLink({
+  apiName: "storefrontHostsProvisioningOrder",
   one: {
     object: objInternalStorefront,
     metadata: {
-      apiName: "fulfilledOrders",
-      displayName: "fulfilledOrders",
-      pluralDisplayName: "fulfilledOrders",
+      apiName: "provisioningOrders",
+      displayName: "provisioningOrders",
+      pluralDisplayName: "provisioningOrders",
       visibility: "NORMAL",
     },
   },
@@ -250,42 +307,42 @@ export const linkStorefrontFulfillsOrder = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCatalogEntryLinkedToOrder = defineLink({
-  apiName: "catalogEntryLinkedToOrder",
+export const linkExternalEntryMapsToCommonsItem = defineLink({
+  apiName: "externalEntryMapsToCommonsItem",
   one: {
     object: objExternalCatalogEntry,
     metadata: {
-      apiName: "relatedOrders",
-      displayName: "relatedOrders",
-      pluralDisplayName: "relatedOrders",
+      apiName: "commonsItems",
+      displayName: "commonsItems",
+      pluralDisplayName: "commonsItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objProvisioningOrder,
+    object: objCommonsItem,
     metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "externalCatalogEntry",
+      displayName: "externalCatalogEntry",
+      pluralDisplayName: "externalCatalogEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSocialPostReferencesCatalogEntry = defineLink({
-  apiName: "socialPostReferencesCatalogEntry",
+export const linkSocialPostPromotesCommonsItem = defineLink({
+  apiName: "socialPostPromotesCommonsItem",
   one: {
     object: objSocialPost,
     metadata: {
-      apiName: "referencedEntries",
-      displayName: "referencedEntries",
-      pluralDisplayName: "referencedEntries",
+      apiName: "commonsItems",
+      displayName: "commonsItems",
+      pluralDisplayName: "commonsItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objExternalCatalogEntry,
+    object: objCommonsItem,
     metadata: {
       apiName: "socialPost",
       displayName: "socialPost",
@@ -296,59 +353,86 @@ export const linkSocialPostReferencesCatalogEntry = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStorefrontHostsCommonsItem = defineLink({
-  apiName: "storefrontHostsCommonsItem",
+export const linkSocialPostPromotesStorefront = defineLink({
+  apiName: "socialPostPromotesStorefront",
   one: {
-    object: objInternalStorefront,
+    object: objSocialPost,
     metadata: {
-      apiName: "hostedItems",
-      displayName: "hostedItems",
-      pluralDisplayName: "hostedItems",
+      apiName: "storefronts",
+      displayName: "storefronts",
+      pluralDisplayName: "storefronts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCommonsItem,
+    object: objInternalStorefront,
     metadata: {
-      apiName: "storefront",
-      displayName: "storefront",
-      pluralDisplayName: "storefront",
+      apiName: "socialPost",
+      displayName: "socialPost",
+      pluralDisplayName: "socialPost",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "okaimonoProvisioningCommonsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "okaimonoProvisioningCommonsGovernedRecords",
+      displayName: "okaimonoProvisioningCommonsGovernedRecords",
+      pluralDisplayName: "okaimonoProvisioningCommonsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommonsItem,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "okaimonoProvisioningCommonsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "okaimonoProvisioningCommonsDomainItems",
+      displayName: "okaimonoProvisioningCommonsDomainItems",
+      pluralDisplayName: "okaimonoProvisioningCommonsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommonsItem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterCommonsItem = defineCreateObjectAction({
   objectType: objCommonsItem,
   apiName: "register-commons-item",
   displayName: "Register Commons Item",
-  description: "Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.",
+  description: "Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    itemTitle: reqStr(),
+    itemName: reqStr(),
     conditionGrade: reqStr(),
-    acquisitionMode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionOpenInternalStorefront = defineCreateObjectAction({
-  objectType: objInternalStorefront,
-  apiName: "open-internal-storefront",
-  displayName: "Open Internal Storefront",
-  description: "Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    storefrontName: reqStr(),
-    producingActorId: reqStr(),
-    currencyCode: reqStr(),
+    availabilityStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +445,32 @@ export const actionIngestExternalCatalogEntry = defineCreateObjectAction({
   objectType: objExternalCatalogEntry,
   apiName: "ingest-external-catalog-entry",
   displayName: "Ingest External Catalog Entry",
-  description: "Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.",
+  description: "Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    productTitle: reqStr(),
-    externalSourceUrl: reqStr(),
-    comparisonScore: reqDbl(),
+    sourceUrl: reqStr(),
+    productName: reqStr(),
+    listedPrice: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionOpenInternalStorefront = defineCreateObjectAction({
+  objectType: objInternalStorefront,
+  apiName: "open-internal-storefront",
+  displayName: "Open Internal Storefront",
+  description: "Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    storefrontName: reqStr(),
+    settlementCurrency: reqStr(),
+    warifuRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,7 +483,7 @@ export const actionSettleProvisioningOrder = defineCreateObjectAction({
   objectType: objProvisioningOrder,
   apiName: "settle-provisioning-order",
   displayName: "Settle Provisioning Order",
-  description: "Completes the settlement lifecycle for a provisioning order, applying USDC, warifu, and 10% tithe calculations.",
+  description: "Execute financial settlement of a provisioning order, applying tithe and warifu deductions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -399,13 +502,13 @@ export const actionPublishSocialPost = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "publish-social-post",
   displayName: "Publish Social Post",
-  description: "Publishes a social discovery post to the community feed, linking it to a catalog entry for product sharing.",
+  description: "Publish a Murakumo-inferred social post to the distribution channel for commons or storefront promotion.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     postContent: reqStr(),
-    linkedCatalogEntryId: reqStr(),
-    engagementCount: reqInt(),
+    targetAudience: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

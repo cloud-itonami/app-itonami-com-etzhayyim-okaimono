@@ -2,7 +2,7 @@
   "actionTypes": {
     "ingest-external-catalog-entry": {
       "apiName": "ingest-external-catalog-entry",
-      "description": "Ingests a product from the external world catalog with Murakumo-only inference scoring and discovery visibility configuration.",
+      "description": "Ingest a discovered product listing from the external world catalog (Ring 2) with egress and validation digest checks.",
       "displayName": "Ingest External Catalog Entry",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "catalogedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CatalogedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "comparisonScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ComparisonScore",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -36,6 +27,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "discoveredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DiscoveredAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -83,15 +92,6 @@
             }
           }
         },
-        "externalSourceUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExternalSourceUrl",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,30 +127,48 @@
             }
           }
         },
-        "handoffRing": {
+        "listedPrice": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ListedPrice",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HandoffRing",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "isDiscoverable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDiscoverable",
-          "required": false,
-          "typeClasses": []
-        },
-        "productTitle": {
+        "productName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProductTitle",
+          "displayName": "ProductName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUrl",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "open-internal-storefront": {
       "apiName": "open-internal-storefront",
-      "description": "Opens a new SBT-to-SBT storefront within the internal economy ring, configuring currency, tithe rate, and producing actor assignment.",
+      "description": "Open a new internal-economy storefront (Ring 1) for SBT-to-SBT commerce with warifu and tithe configuration.",
       "displayName": "Open Internal Storefront",
       "operations": [
         {
@@ -187,21 +205,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currencyCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrencyCode",
           "required": true,
           "typeClasses": []
         },
@@ -294,6 +312,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "openedAt": {
           "dataType": {
             "type": "timestamp"
@@ -303,12 +330,21 @@
           "required": false,
           "typeClasses": []
         },
-        "producingActorId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProducingActorId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settlementCurrency": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SettlementCurrency",
           "required": true,
           "typeClasses": []
         },
@@ -321,12 +357,12 @@
           "required": true,
           "typeClasses": []
         },
-        "tithePercent": {
+        "titheRate": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TithePercent",
+          "displayName": "TitheRate",
           "required": false,
           "typeClasses": []
         },
@@ -347,6 +383,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "warifuRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WarifuRate",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.open-internal-storefront",
@@ -354,7 +399,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publishes a social discovery post to the community feed, linking it to a catalog entry for product sharing.",
+      "description": "Publish a Murakumo-inferred social post to the distribution channel for commons or storefront promotion.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -363,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,13 +435,13 @@
           "required": true,
           "typeClasses": []
         },
-        "engagementCount": {
+        "engagementScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "EngagementCount",
-          "required": true,
+          "displayName": "EngagementScore",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -470,13 +524,13 @@
           "required": false,
           "typeClasses": []
         },
-        "linkedCatalogEntryId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LinkedCatalogEntryId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "postContent": {
@@ -494,7 +548,25 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "targetAudience": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetAudience",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,7 +593,7 @@
     },
     "register-commons-item": {
       "apiName": "register-commons-item",
-      "description": "Registers a new borrowable, repairable, secondhand, or surplus item into the commons-first ring with condition grading and availability status.",
+      "description": "Register a new borrowable, repairable, secondhand, or surplus item into the commons-first ring (Ring 0).",
       "displayName": "Register Commons Item",
       "operations": [
         {
@@ -530,13 +602,22 @@
         }
       ],
       "parameters": {
-        "acquisitionMode": {
+        "availabilityStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AcquisitionMode",
+          "displayName": "AvailabilityStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "conditionGrade": {
@@ -637,21 +718,21 @@
             }
           }
         },
-        "isAvailable": {
+        "isRepairable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAvailable",
+          "displayName": "IsRepairable",
           "required": false,
           "typeClasses": []
         },
-        "itemTitle": {
+        "itemName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ItemTitle",
+          "displayName": "ItemName",
           "required": true,
           "typeClasses": []
         },
@@ -661,6 +742,24 @@
           },
           "description": "",
           "displayName": "LastInspectedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -697,7 +796,7 @@
     },
     "settle-provisioning-order": {
       "apiName": "settle-provisioning-order",
-      "description": "Completes the settlement lifecycle for a provisioning order, applying USDC, warifu, and 10% tithe calculations.",
+      "description": "Execute financial settlement of a provisioning order, applying tithe and warifu deductions.",
       "displayName": "Settle Provisioning Order",
       "operations": [
         {
@@ -706,6 +805,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -795,6 +903,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "orderStatus": {
           "dataType": {
             "type": "string"
@@ -804,12 +921,12 @@
           "required": true,
           "typeClasses": []
         },
-        "placedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlacedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -858,12 +975,12 @@
           "required": true,
           "typeClasses": []
         },
-        "warifuApplied": {
+        "warifuAmount": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "WarifuApplied",
+          "displayName": "WarifuAmount",
           "required": false,
           "typeClasses": []
         }
@@ -874,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-com-etzhayyim-okaimono under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommonsItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,20 +1102,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "orders",
+          "apiName": "provisioningOrders",
           "cardinality": "MANY",
-          "displayName": "orders",
-          "linkTypeRid": "ri.CommonsItem.commons-item-has-order.ProvisioningOrder",
+          "displayName": "provisioningOrders",
+          "linkTypeRid": "ri.CommonsItem.commons-item-provisions-order.ProvisioningOrder",
           "objectTypeApiName": "ProvisioningOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "storefront",
+          "apiName": "externalCatalogEntry",
           "cardinality": "ONE",
-          "displayName": "storefront",
+          "displayName": "externalCatalogEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InternalStorefront.storefront-hosts-commons-item.CommonsItem",
-          "objectTypeApiName": "InternalStorefront",
+          "linkTypeRid": "ri.ExternalCatalogEntry.external-entry-maps-to-commons-item.CommonsItem",
+          "objectTypeApiName": "ExternalCatalogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "socialPost",
+          "cardinality": "ONE",
+          "displayName": "socialPost",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SocialPost.social-post-promotes-commons-item.CommonsItem",
+          "objectTypeApiName": "SocialPost",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.okaimono-provisioning-commons-to-repository-anchor.CommonsItem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.okaimono-provisioning-commons-to-canonical-parent.CommonsItem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1014,8 +1150,8 @@
         "aliases": [],
         "apiName": "CommonsItem",
         "datasources": [],
-        "description": "A borrowable, repairable, secondhand, or surplus item in the commons-first ring where the best purchase is no purchase.",
-        "displayName": "Commons Item (Ring 0)",
+        "description": "A borrowable, repairable, secondhand, or surplus item in the commons-first ring (Ring 0) — the best purchase is no purchase.",
+        "displayName": "Commons Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1024,12 +1160,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acquisitionMode": {
+          "availabilityStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AcquisitionMode",
-            "rid": "ri.CommonsItem.acquisitionMode",
+            "displayName": "AvailabilityStatus",
+            "rid": "ri.CommonsItem.availabilityStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommonsItem.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1108,24 +1256,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAvailable": {
+          "isRepairable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAvailable",
-            "rid": "ri.CommonsItem.isAvailable",
+            "displayName": "IsRepairable",
+            "rid": "ri.CommonsItem.isRepairable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "itemTitle": {
+          "itemName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ItemTitle",
-            "rid": "ri.CommonsItem.itemTitle",
+            "displayName": "ItemName",
+            "rid": "ri.CommonsItem.itemName",
             "status": {
               "type": "active"
             },
@@ -1138,6 +1286,30 @@
             },
             "displayName": "LastInspectedAt",
             "rid": "ri.CommonsItem.lastInspectedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommonsItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommonsItem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1190,7 +1362,7 @@
     "ExternalCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1199,20 +1371,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedOrders",
+          "apiName": "commonsItems",
           "cardinality": "MANY",
-          "displayName": "relatedOrders",
-          "linkTypeRid": "ri.ExternalCatalogEntry.catalog-entry-linked-to-order.ProvisioningOrder",
-          "objectTypeApiName": "ProvisioningOrder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "socialPost",
-          "cardinality": "ONE",
-          "displayName": "socialPost",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-references-catalog-entry.ExternalCatalogEntry",
-          "objectTypeApiName": "SocialPost",
+          "displayName": "commonsItems",
+          "linkTypeRid": "ri.ExternalCatalogEntry.external-entry-maps-to-commons-item.CommonsItem",
+          "objectTypeApiName": "CommonsItem",
           "status": "ACTIVE"
         }
       ],
@@ -1220,8 +1383,8 @@
         "aliases": [],
         "apiName": "ExternalCatalogEntry",
         "datasources": [],
-        "description": "A discovery and comparison record for products from the external world, with self-checkout handoff at Ring 0 and agent-purchase gated at R3.",
-        "displayName": "External Catalog Entry (Ring 2)",
+        "description": "A discovered product listing from the external world catalog (Ring 2) — discovery and compare only, with self-checkout handoff at Ring 0.",
+        "displayName": "External Catalog Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1230,24 +1393,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CatalogedAt",
-            "rid": "ri.ExternalCatalogEntry.catalogedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "comparisonScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ComparisonScore",
-            "rid": "ri.ExternalCatalogEntry.comparisonScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExternalCatalogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1260,6 +1411,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ExternalCatalogEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currencyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrencyCode",
+            "rid": "ri.ExternalCatalogEntry.currencyCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "discoveredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DiscoveredAt",
+            "rid": "ri.ExternalCatalogEntry.discoveredAt",
             "status": {
               "type": "active"
             },
@@ -1302,18 +1477,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "externalSourceUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExternalSourceUrl",
-            "rid": "ri.ExternalCatalogEntry.externalSourceUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1326,36 +1489,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handoffRing": {
+          "listedPrice": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "HandoffRing",
-            "rid": "ri.ExternalCatalogEntry.handoffRing",
+            "displayName": "ListedPrice",
+            "rid": "ri.ExternalCatalogEntry.listedPrice",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDiscoverable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDiscoverable",
-            "rid": "ri.ExternalCatalogEntry.isDiscoverable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExternalCatalogEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productTitle": {
+          "productName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductTitle",
-            "rid": "ri.ExternalCatalogEntry.productTitle",
+            "displayName": "ProductName",
+            "rid": "ri.ExternalCatalogEntry.productName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExternalCatalogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.ExternalCatalogEntry.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1396,7 +1583,7 @@
     "InternalStorefront": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1405,19 +1592,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "fulfilledOrders",
+          "apiName": "provisioningOrders",
           "cardinality": "MANY",
-          "displayName": "fulfilledOrders",
-          "linkTypeRid": "ri.InternalStorefront.storefront-fulfills-order.ProvisioningOrder",
+          "displayName": "provisioningOrders",
+          "linkTypeRid": "ri.InternalStorefront.storefront-hosts-provisioning-order.ProvisioningOrder",
           "objectTypeApiName": "ProvisioningOrder",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostedItems",
-          "cardinality": "MANY",
-          "displayName": "hostedItems",
-          "linkTypeRid": "ri.InternalStorefront.storefront-hosts-commons-item.CommonsItem",
-          "objectTypeApiName": "CommonsItem",
+          "apiName": "socialPost",
+          "cardinality": "ONE",
+          "displayName": "socialPost",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SocialPost.social-post-promotes-storefront.InternalStorefront",
+          "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
       ],
@@ -1425,8 +1613,8 @@
         "aliases": [],
         "apiName": "InternalStorefront",
         "datasources": [],
-        "description": "A shippable storefront within etzhayyim's internal economy where SBT-to-SBT transactions occur with USDC, warifu, and 10% tithe.",
-        "displayName": "Internal Storefront (Ring 1)",
+        "description": "A shippable storefront within the internal economy (Ring 1) — SBT-to-SBT over etzhayyim's own producing actors, settled in USDC with warifu and 10% tithe.",
+        "displayName": "Internal Storefront",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1435,24 +1623,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.InternalStorefront.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InternalStorefront.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currencyCode": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CurrencyCode",
-            "rid": "ri.InternalStorefront.currencyCode",
+            "displayName": "CreatedAt",
+            "rid": "ri.InternalStorefront.createdAt",
             "status": {
               "type": "active"
             },
@@ -1519,6 +1707,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InternalStorefront.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "openedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1531,12 +1731,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "producingActorId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProducingActorId",
-            "rid": "ri.InternalStorefront.producingActorId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InternalStorefront.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementCurrency": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SettlementCurrency",
+            "rid": "ri.InternalStorefront.settlementCurrency",
             "status": {
               "type": "active"
             },
@@ -1555,12 +1767,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tithePercent": {
+          "titheRate": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TithePercent",
-            "rid": "ri.InternalStorefront.tithePercent",
+            "displayName": "TitheRate",
+            "rid": "ri.InternalStorefront.titheRate",
             "status": {
               "type": "active"
             },
@@ -1590,6 +1802,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "warifuRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WarifuRate",
+            "rid": "ri.InternalStorefront.warifuRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.InternalStorefront",
@@ -1601,7 +1825,7 @@
     "ProvisioningOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1614,7 +1838,7 @@
           "cardinality": "ONE",
           "displayName": "commonsItem",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommonsItem.commons-item-has-order.ProvisioningOrder",
+          "linkTypeRid": "ri.CommonsItem.commons-item-provisions-order.ProvisioningOrder",
           "objectTypeApiName": "CommonsItem",
           "status": "ACTIVE"
         },
@@ -1623,17 +1847,8 @@
           "cardinality": "ONE",
           "displayName": "storefront",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.InternalStorefront.storefront-fulfills-order.ProvisioningOrder",
+          "linkTypeRid": "ri.InternalStorefront.storefront-hosts-provisioning-order.ProvisioningOrder",
           "objectTypeApiName": "InternalStorefront",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "catalogEntry",
-          "cardinality": "ONE",
-          "displayName": "catalogEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ExternalCatalogEntry.catalog-entry-linked-to-order.ProvisioningOrder",
-          "objectTypeApiName": "ExternalCatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1641,7 +1856,7 @@
         "aliases": [],
         "apiName": "ProvisioningOrder",
         "datasources": [],
-        "description": "A provisioning-commons order that orchestrates the lifecycle from discovery through settlement across the three rings.",
+        "description": "A provisioning transaction that moves goods or services between actors, settled through the internal economy with tithe and warifu applied.",
         "displayName": "Provisioning Order",
         "icon": {
           "color": "#2D72D2",
@@ -1651,6 +1866,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvisioningOrder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1711,6 +1938,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvisioningOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "orderStatus": {
             "dataType": {
               "type": "string"
@@ -1723,12 +1962,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PlacedAt",
-            "rid": "ri.ProvisioningOrder.placedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvisioningOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1795,12 +2034,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "warifuApplied": {
+          "warifuAmount": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "WarifuApplied",
-            "rid": "ri.ProvisioningOrder.warifuApplied",
+            "displayName": "WarifuAmount",
+            "rid": "ri.ProvisioningOrder.warifuAmount",
             "status": {
               "type": "active"
             },
@@ -1817,7 +2056,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1826,11 +2065,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedEntries",
+          "apiName": "commonsItems",
           "cardinality": "MANY",
-          "displayName": "referencedEntries",
-          "linkTypeRid": "ri.SocialPost.social-post-references-catalog-entry.ExternalCatalogEntry",
-          "objectTypeApiName": "ExternalCatalogEntry",
+          "displayName": "commonsItems",
+          "linkTypeRid": "ri.SocialPost.social-post-promotes-commons-item.CommonsItem",
+          "objectTypeApiName": "CommonsItem",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "storefronts",
+          "cardinality": "MANY",
+          "displayName": "storefronts",
+          "linkTypeRid": "ri.SocialPost.social-post-promotes-storefront.InternalStorefront",
+          "objectTypeApiName": "InternalStorefront",
           "status": "ACTIVE"
         }
       ],
@@ -1838,7 +2085,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A social discovery post generated by the agent methods for product sharing and community-driven catalog enrichment.",
+        "description": "A Murakumo-only inference-generated social distribution artifact for promoting commons items, storefronts, or catalog discoveries.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1848,6 +2095,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1872,12 +2131,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "engagementCount": {
+          "engagementScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "EngagementCount",
-            "rid": "ri.SocialPost.engagementCount",
+            "displayName": "EngagementScore",
+            "rid": "ri.SocialPost.engagementScore",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2191,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedCatalogEntryId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinkedCatalogEntryId",
-            "rid": "ri.SocialPost.linkedCatalogEntryId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1962,6 +2221,30 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.SocialPost.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetAudience": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetAudience",
+            "rid": "ri.SocialPost.targetAudience",
             "status": {
               "type": "active"
             },
@@ -1998,54 +2281,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "okaimonoProvisioningCommonsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "okaimonoProvisioningCommonsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.okaimono-provisioning-commons-to-repository-anchor.CommonsItem",
+          "objectTypeApiName": "CommonsItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "okaimonoProvisioningCommonsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "okaimonoProvisioningCommonsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.okaimono-provisioning-commons-to-canonical-parent.CommonsItem",
+          "objectTypeApiName": "CommonsItem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiComEtzhayyimOkaimono",
-    "description": "Three-ring product-discovery and provisioning ontology for etzhayyim's commons-first shopping platform, spanning commons items, internal economy storefronts, and external world catalogs.",
-    "displayName": "Okaimono Procurement Ontology",
+    "description": "Ontology for the etzhayyim commons-first product-discovery and provisioning system spanning external catalog ingestion, internal storefront operations, commons item lifecycle, and social distribution.",
+    "displayName": "Okaimono Provisioning Commons",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-com-etzhayyim-okaimono-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

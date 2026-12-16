@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommonsItem } from './CommonsItem.js';
 import type { InternalStorefront } from './InternalStorefront.js';
-import type { ExternalCatalogEntry } from './ExternalCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +18,34 @@ import type {
 
 export namespace ProvisioningOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'orderStatus'
-    | 'placedAt'
+    | 'repositoryAnchorId'
     | 'settledAt'
     | 'settlementAmount'
     | 'titheAmount'
     | 'updatedAt'
     | 'validationDigest'
-    | 'warifuApplied';
+    | 'warifuAmount';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<ExternalCatalogEntry>;
     readonly commonsItem: $SingleLinkAccessor<CommonsItem>;
     readonly storefront: $SingleLinkAccessor<InternalStorefront>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +79,21 @@ export namespace ProvisioningOrder {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrderStatus'
      */
     readonly orderStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly placedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,9 +127,9 @@ export namespace ProvisioningOrder {
     /**
      *   property status: active
      *
-     *   display name: 'WarifuApplied'
+     *   display name: 'WarifuAmount'
      */
-    readonly warifuApplied: $PropType['boolean'] | undefined;
+    readonly warifuAmount: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +160,7 @@ export interface ProvisioningOrder extends $ObjectTypeDefinition {
     strictProps: ProvisioningOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvisioningOrder';
-    description: 'A provisioning-commons order that orchestrates the lifecycle from discovery through settlement across the three rings.';
+    description: 'A provisioning transaction that moves goods or services between actors, settled through the internal economy with tithe and warifu applied.';
     displayName: 'Provisioning Order';
     icon: {
       type: 'blueprint';
@@ -157,13 +169,12 @@ export interface ProvisioningOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<ExternalCatalogEntry, false>;
       commonsItem: $ObjectMetadata.Link<CommonsItem, false>;
       storefront: $ObjectMetadata.Link<InternalStorefront, false>;
     };
@@ -171,6 +182,12 @@ export interface ProvisioningOrder extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +221,21 @@ export interface ProvisioningOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrderStatus'
        */
       orderStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      placedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +269,9 @@ export interface ProvisioningOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WarifuApplied'
+       *   display name: 'WarifuAmount'
        */
-      warifuApplied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      warifuAmount: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.ProvisioningOrder';
     status: 'ACTIVE';

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProvisioningOrder } from './ProvisioningOrder.js';
-import type { SocialPost } from './SocialPost.js';
+import type { CommonsItem } from './CommonsItem.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +17,51 @@ import type {
 
 export namespace ExternalCatalogEntry {
   export type PropertyKeys =
-    | 'catalogedAt'
-    | 'comparisonScore'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currencyCode'
+    | 'discoveredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'externalSourceUrl'
     | 'governanceStatus'
-    | 'handoffRing'
-    | 'isDiscoverable'
-    | 'productTitle'
+    | 'listedPrice'
+    | 'ontologyVerificationState'
+    | 'productName'
+    | 'repositoryAnchorId'
+    | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedOrders: ProvisioningOrder.ObjectSet;
-    readonly socialPost: $SingleLinkAccessor<SocialPost>;
+    readonly commonsItems: CommonsItem.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComparisonScore'
-     */
-    readonly comparisonScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrencyCode'
+     */
+    readonly currencyCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DiscoveredAt'
+     */
+    readonly discoveredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +83,39 @@ export namespace ExternalCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ExternalSourceUrl'
-     */
-    readonly externalSourceUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HandoffRing'
+     *   display name: 'ListedPrice'
      */
-    readonly handoffRing: $PropType['string'] | undefined;
+    readonly listedPrice: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDiscoverable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDiscoverable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductTitle'
+     *   display name: 'ProductName'
      */
-    readonly productTitle: $PropType['string'] | undefined;
+    readonly productName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUrl'
+     */
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +158,8 @@ export interface ExternalCatalogEntry extends $ObjectTypeDefinition {
     strictProps: ExternalCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ExternalCatalogEntry';
-    description: 'A discovery and comparison record for products from the external world, with self-checkout handoff at Ring 0 and agent-purchase gated at R3.';
-    displayName: 'External Catalog Entry (Ring 2)';
+    description: 'A discovered product listing from the external world catalog (Ring 2) — discovery and compare only, with self-checkout handoff at Ring 0.';
+    displayName: 'External Catalog Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +167,13 @@ export interface ExternalCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedOrders: $ObjectMetadata.Link<ProvisioningOrder, true>;
-      socialPost: $ObjectMetadata.Link<SocialPost, false>;
+      commonsItems: $ObjectMetadata.Link<CommonsItem, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +182,27 @@ export interface ExternalCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComparisonScore'
-       */
-      comparisonScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrencyCode'
+       */
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DiscoveredAt'
+       */
+      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +224,39 @@ export interface ExternalCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExternalSourceUrl'
-       */
-      externalSourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HandoffRing'
+       *   display name: 'ListedPrice'
        */
-      handoffRing: $PropertyDef<'string', 'nullable', 'single'>;
+      listedPrice: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDiscoverable'
+       *   display name: 'OntologyVerificationState'
        */
-      isDiscoverable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductTitle'
+       *   display name: 'ProductName'
        */
-      productTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUrl'
+       */
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
